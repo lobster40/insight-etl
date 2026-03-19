@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  claude-etl:
+    build:
+      context: ..
+      dockerfile: rnd-dwh-claude-etl/Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./cache:/app/cache
+    network_mode: host
+    environment:
+      - ENV=${ENV:-development}
+      - CLAUDE_ADMIN_API_KEY=${CLAUDE_ADMIN_API_KEY}
+      - TABLE_PREFIX=${TABLE_PREFIX:-claude_}
+      - ETL_DEBUG_MODE=${ETL_DEBUG_MODE:-0}
+      - ETL_CACHE_DIR=${ETL_CACHE_DIR:-./cache}
+    command: sync --start-date 2026-01-01

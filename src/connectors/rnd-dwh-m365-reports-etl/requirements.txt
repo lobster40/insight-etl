@@ -1,0 +1,5 @@
+requests>=2.31.0
+python-dotenv>=1.0.0
+msal>=1.31.1          # Microsoft Authentication Library
+PyJWT>=2.9.0          # For token expiry checking
+clickhouse-driver>=0.2.6
