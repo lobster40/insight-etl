@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  m365-etl:
+    build:
+      context: ..
+      dockerfile: rnd-dwh-m365-reports-etl/Dockerfile
+    container_name: m365-reports-etl
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./privkey.pem:/app/privkey.pem:ro
+      - ./certificate.pem:/app/certificate.pem:ro
+    environment:
+      - ENV=${ENV:-development}
+      - M365_AUTH_METHOD=${M365_AUTH_METHOD:-token}
+      - TABLE_PREFIX=${TABLE_PREFIX:-m365_}
+    command: sync --period D7
+
+  # Optional: ClickHouse for production
+  # Uncomment for production deployment
+  # clickhouse:
+  #   image: clickhouse/clickhouse-server:latest
+  #   ports:
+  #     - "8123:8123"
+  #     - "9000:9000"
+  #   environment:
+  #     - CLICKHOUSE_DB=analytics
+  #   volumes:
+  #     - clickhouse-data:/var/lib/clickhouse
+  #   healthcheck:
+  #     test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+# volumes:
+#   clickhouse-data:

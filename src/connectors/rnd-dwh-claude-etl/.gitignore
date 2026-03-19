@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# Data
+data/
+*.db
+*.sqlite
+
+# Debug cache
+cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
